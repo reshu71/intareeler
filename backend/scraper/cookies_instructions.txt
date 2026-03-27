@@ -1,0 +1,4 @@
+# Instructions for Cookie Management
+1. Log into Instagram on Firefox.
+2. Use "Get cookies.txt" extension to export cookies.
+3. Rename the file to `cookies.txt` and place it in `backend/scraper/`.

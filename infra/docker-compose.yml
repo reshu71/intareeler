@@ -1,0 +1,32 @@
+services:
+  api:
+    build: 
+      context: ../backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file: ../backend/.env
+    restart: always
+    volumes:
+      - ../backend:/app
+      - ../backend/tmp:/app/tmp
+      - ../backend/scraper:/app/scraper
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  worker:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    command: celery -A app.tasks.celery_worker.celery_app worker --loglevel=info -Q reel_queue
+    env_file: ../backend/.env
+    depends_on:
+      - redis
+    volumes:
+      - ../backend:/app
+      - ../backend/tmp:/app/tmp
+      - ../backend/scraper:/app/scraper
+    restart: always

@@ -1,0 +1,11 @@
+# Cloudflare Tunnel Configuration
+# This allows your local scraper to be reachable by the Cloud-hosted API
+# without exposing your home IP directly or opening ports.
+
+tunnel: <REPLACE_WITH_TUNNEL_ID>
+credentials-file: /etc/cloudflared/credentials.json
+
+ingress:
+  - hostname: scraper.yourdomain.com
+    service: http://worker:8000
+  - service: http_status:404
