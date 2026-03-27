@@ -43,5 +43,5 @@ ReelRecall demonstrates the efficacy of combining modern asynchronous backend pa
 
 ---
 **Version**: 1.0.0  
-**Author**: Antigravity AI  
+**Author**: reshu71
 **Date**: March 2026
